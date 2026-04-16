@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nimsara Jayasooriya</title>
+
+<style>
+:root{--red:#ff0000;--black:#000;}
+body{margin:0;font-family:Segoe UI;background:#000;color:#fff;overflow-x:hidden;}
+
+/* CINEMATIC LOADER */
+#intro{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#111,#000);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:999999;
+  overflow:hidden;
+}
+
+.loader-text{
+  font-size:18px;
+  color:rgb(255, 0, 0);
+  margin-top:10px;
+  letter-spacing:3px;
+  animation:fadePulse 1.5s infinite;
+}
+
+.loader-logo{
+  font-size:45px;
+  color:rgb(255, 255, 255);
+  text-shadow:0 0 25px rgb(255, 0, 0),0 0 60px rgb(255, 255, 255);
+  animation:zoomGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes zoomGlow{
+  from{transform:scale(0.9);opacity:0.6}
+  to{transform:scale(1.1);opacity:1}
+}
+
+@keyframes fadePulse{
+  0%,100%{opacity:0.3}
+  50%{opacity:1}
+}
+
+/* FLOATING PARTICLES BACKGROUND */
+.particles{
+  position:fixed;
+  inset:0;
+  z-index:-5;
+  overflow:hidden;
+}
+
+.particles span{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:rgba(255,0,0,0.8);
+  border-radius:50%;
+  animation:floatUp linear infinite;
+  box-shadow:0 0 10px red;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh);opacity:0}
+  to{transform:translateY(-10vh);opacity:1}
+}
+
+/* STAR BACKGROUND */
+.stars{position:fixed;inset:0;z-index:-4;overflow:hidden;}
+.stars span{position:absolute;width:3px;height:3px;background:white;border-radius:50%;opacity:0.6;animation:twinkle 3s infinite alternate;}
+@keyframes twinkle{from{opacity:0.2}to{opacity:1}}
+
+/* BUBBLES */
+.bubbles{position:fixed;inset:0;z-index:-3;overflow:hidden;}
+.bubbles span{position:absolute;bottom:-120px;width:18px;height:18px;background:rgba(255,0,0,0.12);border-radius:50%;animation:rise 10s linear infinite;}
+@keyframes rise{0%{transform:translateY(0);opacity:0}50%{opacity:1}100%{transform:translateY(-110vh);opacity:0}}
+
+/* NAME HERO EFFECT */
+.hero-name{
+  font-size:55px;
+  text-align:center;
+  color:#ff0000;
+  text-shadow:0 0 20px red,0 0 40px red;
+  animation:glitch 2.5s infinite;
+}
+
+@keyframes glitch{
+  0%{transform:translate(0)}
+  20%{transform:translate(-1px,1px)}
+  40%{transform:translate(1px,-1px)}
+  60%{transform:translate(-2px,1px)}
+  80%{transform:translate(2px,-1px)}
+  100%{transform:translate(0)}
+}
+
+nav{display:flex;justify-content:center;gap:15px;padding:15px;background:#111;position:sticky;top:0;z-index:10;}
+nav button{background:transparent;border:1px solid red;color:#fff;padding:10px 16px;border-radius:25px;cursor:pointer;transition:0.3s;}
+nav button:hover{background:rgb(255, 187, 0);transform:scale(1.1);box-shadow:0 0 20px red;}
+
+.section{display:none;padding:50px 20px;animation:fade 0.6s ease;}
+.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+header{text-align:center;padding:70px 20px;background:linear-gradient(135deg,#000,#1a0000,#ff0000);}
+header h1{color:red;text-shadow:0 0 25px red;}
+
+.btn{padding:14px 30px;background:linear-gradient(45deg,red,#ff3b3b);border:none;border-radius:30px;color:white;cursor:pointer;transition:0.3s;box-shadow:0 0 20px red;position:relative;overflow:hidden;}
+.btn:hover{transform:scale(1.15);box-shadow:0 0 40px red;}
+
+.follow{position:fixed;right:15px;bottom:15px;display:flex;flex-direction:column;gap:10px;z-index:9999;}
+.follow a{background:red;color:#fff;padding:10px 12px;border-radius:20px;text-decoration:none;font-size:13px;box-shadow:0 0 15px red;transition:0.3s;}
+.follow a:hover{transform:scale(1.1);box-shadow:0 0 30px red;}
+
+.logo-box{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;margin:25px;animation:up 1s forwards;}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+.logo{width:120px;height:120px;border-radius:50%;border:2px solid red;display:flex;align-items:center;justify-content:center;box-shadow:0 0 15px red;cursor:pointer;transition:0.3s;}
+.logo:hover{transform:scale(1.1);box-shadow:0 0 30px red;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;}
+.card{background:#0f0f0f;border:1px solid red;padding:20px;border-radius:15px;text-align:center;transition:0.3s;}
+.card:hover{transform:translateY(-10px) scale(1.05);box-shadow:0 0 30px red;}
+
+.about-box{max-width:750px;margin:auto;background:#0f0f0f;border:1px solid red;padding:25px;border-radius:15px;box-shadow:0 0 25px rgba(255,0,0,0.3);line-height:1.8;text-align:center;}
+
+.scroll{text-align:center;color:rgb(255, 0, 0);margin-top:10px;animation:bounce 1.5s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+</style>
+
+<script>
+window.onload=function(){
+  setTimeout(()=>{
+    document.getElementById('intro').style.display='none';
+  },4500);
+
+  // generate particles
+  let p=document.querySelector('.particles');
+  for(let i=0;i<35;i++){
+    let s=document.createElement('span');
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=(3+Math.random()*5)+'s';
+    s.style.opacity=Math.random();
+    p.appendChild(s);
+  }
+}
+
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="intro">
+  <div class="loader-logo">Nimsara Jayasooriya</div>
+  <div class="loader-text">Loading Creative Experience...</div>
+</div>
+
+<!-- PARTICLES -->
+<div class="particles"></div>
+
+<!-- BACKGROUNDS -->
+<div class="stars">
+<span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="bubbles">
+<span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('about')">About</button>
+<button onclick="show('projects')">Projects</button>
+</nav>
+
+<div id="home" class="section active">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nimsara Jayasooriya</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background:#000;
+  color:#fff;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:80px 20px;
+}
+
+/* NAME */
+.hero-name{
+  font-size:50px;
+  color:red;
+  text-shadow:0 0 20px red;
+  margin-bottom:10px;
+}
+
+/* TEXT */
+p{
+  opacity:0.8;
+  margin-bottom:30px;
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  padding:15px 35px;
+  background:linear-gradient(45deg,red,#ff4d4d);
+  border:none;
+  border-radius:40px;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  text-decoration:none;
+  box-shadow:0 0 20px rgb(255, 0, 0);
+  transition:0.3s;
+}
+
+/* HOVER */
+.btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 40px rgb(235, 0, 0);
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="hero-name">Nimsara Jayasooriya</div>
+
+<p>Graphic Designer & Photographer</p>
+
+<!-- ✅ WHATSAPP FIXED BUTTON -->
+<a class="btn"
+   href="https://wa.me/94701726411?text=Hi%20NJ%20Creator%20I%20want%20to%20contact%20you"
+   target="_blank">
+
+   Contact Me
+
+</a>
+
+</header>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NJ Portfolio</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background:#000;
+  color:#fff;
+}
+
+/* BOX WRAPPER */
+.logo-box{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  margin:50px px;
+  flex-wrap:wrap;
+}
+
+/* BUTTON CARD */
+.logo-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  padding:25px;
+  width:180px;
+  border-radius:20px;
+  background:#111;
+  border:2px solid red;
+  box-shadow:0 0 15px red;
+  transition:0.3s;
+  color:white;
+}
+
+/* HOVER EFFECT */
+.logo-btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 40px red;
+}
+
+/* IMAGE */
+.logo-btn img{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid red;
+}
+
+/* TEXT */
+.logo-btn span{
+  font-size:16px;
+  font-weight:bold;
+}
+
+/* TITLE */
+h1{
+  text-align:center;
+  color:red;
+  margin-top:40px;
+  text-shadow:0 0 20px red;
+}
+</style>
+
+</head>
+
+<body>
+
+
+
+<div class="logo-box">
+
+  <!-- NJ VISION ART -->
+  <a href="https://www.facebook.com/share/1GuQcVTSLT/" class="logo-btn">
+    <img src="https://www.image2url.com/r2/default/images/1776286599510-48533874-5309-4954-8590-543a88bb03c5.jpg" alt="NJ Vision Art">
+    <span>NJ Vision Art</span>
+  </a>
+
+  <!-- PHOTOGRAPHY -->
+  <a href="https://www.facebook.com/share/17McAZzSpK/" class="logo-btn">
+    <img src="https://www.image2url.com/r2/default/images/1776286405123-55ec8f05-906f-419d-aa2e-4e8effc84f53.jpg" alt="Photography">
+    <span>NJ Photography</span>
+  </a>
+
+</div>
+
+</body>
+</html>
+
+<div class="scroll">⬇ Thankyou ⬇</div>
+</div>
+
+<div id="about" class="section">
+<h1 style="text-align:center;color:red">About Me</h1>
+<div class="about-box">I am a 19 year old creative Graphic Designer and Photographer from Sri Lanka, Ampara.  
+      I specialize in modern graphic design, creative branding, and photography.
+    </p></div>
+</div>
+
+<div id="projects" class="section">
+<h1 style="text-align:center;color:red">My Projects</h1>
+
+<h2>Graphic Design Pending ...</h2>
+<div class="grid">
+<div class="card">Design 1</div><div class="card">Design 2</div><div class="card">Design 3</div><div class="card">Design 4</div><div class="card">Design 5</div><div class="card">Design 6</div><div class="card">Design 7</div><div class="card">Design 8</div><div class="card">Design 9</div><div class="card">Design 10</div>
+</div>
+
+<h2 style="margin-top:30px">Photography Pending ...</h2>
+<div class="grid">
+<div class="card">Photo 1</div><div class="card">Photo 2</div><div class="card">Photo 3</div><div class="card">Photo 4</div><div class="card">Photo 5</div><div class="card">Photo 6</div><div class="card">Photo 7</div><div class="card">Photo 8</div><div class="card">Photo 9</div><div class="card">Photo 10</div>
+</div>
+</div>
+
+</body>
+</html>
